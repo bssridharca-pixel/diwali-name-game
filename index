@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Diwali Name Predictions</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@500;700&display=swap');
+  :root {
+    --accent: #f39c12;
+    --ink: #222;
+    --bg: #fff8ed;
+    --panel: #ffffff;
+  }
+  body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background: radial-gradient(1200px 700px at 80% -10%, #ffe9c2, transparent), var(--bg);
+    color: var(--ink);
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 48px auto;
+    padding: 24px;
+  }
+  .card {
+    background: var(--panel);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    border: 1px solid #f5d7a3;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 1.75rem;
+    letter-spacing: 0.3px;
+  }
+  .sub {
+    color: #6b5b3e;
+    margin-bottom: 16px;
+  }
+  .input-row {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0 8px;
+    flex-wrap: wrap;
+  }
+  input[type="text"] {
+    flex: 1 1 280px;
+    padding: 14px 16px;
+    font-size: 1rem;
+    border-radius: 12px;
+    border: 1px solid #e7c890;
+    outline: none;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    background: #fffdf7;
+  }
+  input[type="text"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.15);
+  }
+  button {
+    padding: 14px 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+  }
+  button:hover {
+    filter: brightness(0.98);
+  }
+  .hint {
+    font-size: 0.9rem;
+    color: #8a6b2a;
+  }
+  .error {
+    color: #b00020;
+    margin-top: 6px;
+    font-size: 0.95rem;
+    display: none;
+  }
+  .result {
+    margin-top: 18px;
+    padding: 16px;
+    background: #fff9ef;
+    border-radius: 12px;
+    border: 1px dashed #f0c36b;
+  }
+  .name-badge {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid #f5d7a3;
+    background: #fffdfa;
+    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 12px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+  }
+  li {
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px solid #f1d6a7;
+    border-radius: 10px;
+  }
+  .diya {
+    font-size: 1.15rem;
+    margin-right: 6px;
+  }
+  .footnote {
+    font-size: 1rem;
+    color: #6b5b3e;
+    margin-top: 10px;
+    text-align: center;
+  }
+  .wish {
+    margin-top: 18px;
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.7rem;
+    color: #d35400;
+    text-shadow: 0 0 8px #ffcb7f, 0 0 12px #ffecb3;
+    font-weight: 700;
+    line-height: 1.4em;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>🪔 Diwali Name Predictions</h1>
+      <div class="sub">Enter your name (letters only). We’ll celebrate every letter with a positive prediction!</div>
+
+      <div class="input-row">
+        <input id="nameInput" type="text" placeholder="Type your name (A–Z only)" autocomplete="off" />
+        <button id="goBtn" type="button">Get Predictions</button>
+      </div>
+      <div class="hint">Allowed: A–Z only. No spaces, numbers, or special characters.</div>
+      <div id="error" class="error"></div>
+
+      <div id="result" class="result" style="display:none;">
+        <div id="nameBadge" class="name-badge"></div>
+        <ul id="predictions"></ul>
+        <div class="wish">🎇 <b>Happy Diwali wishes to you and your family<br>from CA B S Sridhar</b> 🎆</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const WORDS = {
+    A:["Awesome","Admirable","Amazing","Abundant","Authentic","Affable","Ambitious"],
+    B:["Brilliant","Blessed","Bold","Benevolent","Bright","Balanced","Bountiful"],
+    C:["Confident","Cherished","Creative","Calm","Courageous","Compassionate","Charismatic"],
+    D:["Dynamic","Dazzling","Dependable","Delightful","Determined","Divine","Dedicated"],
+    E:["Excellent","Empowered","Elegant","Enthusiastic","Exuberant","Esteemed","Enlightened"],
+    F:["Fantastic","Fortunate","Fearless","Flourishing","Faithful","Fabulous","Focused"],
+    G:["Glorious","Gracious","Generous","Gifted","Guided","Grounded","Gleaming"],
+    H:["Happy","Honourable","Hopeful","Harmonious","Hearty","Heroic","Healing"],
+    I:["Inspiring","Illuminated","Impressive","Invincible","Ideal","Influential","Ingenious"],
+    J:["Joyful","Jubilant","Judicious","Jaunty","Just","Jazzy","Journeyed"],
+    K:["Kindhearted","Keen","Knowledgeable","Karmic","Kudos-worthy","Kindled","Kosmic"],
+    L:["Lucky","Luminous","Legendary","Lively","Loving","Laudable","Limitless"],
+    M:["Marvellous","Magnificent","Motivated","Masterful","Mindful","Magnetic","Miraculous"],
+    N:["Noble","Notable","Nurturing","Neat","Nimble","Nurtured","New-dawned"],
+    O:["Outstanding","Optimistic","Open-hearted","Original","Opulent","Onward-looking","Om-blessed"],
+    P:["Prosperous","Positive","Powerful","Peaceful","Prudent","Pristine","Phenomenal"],
+    Q:["Quality-driven","Quick-witted","Quietly-strong","Quintessential","Quirky-good","Quickening"],
+    R:["Robust","Radiant","Remarkable","Resilient","Royal","Reassured","Rewarded"],
+    S:["Successful","Sparkling","Serene","Supreme","Steadfast","Supportive","Spectacular"],
+    T:["Triumphant","Talented","Trustworthy","Thriving","Thankful","Tenacious","Transcendent"],
+    U:["Unique","Upbeat","Uplifted","Unstoppable","Understanding","Unified","Ultra-bright"],
+    V:["Victorious","Vibrant","Valiant","Valuable","Visionary","Venerated","Vivacious"],
+    W:["Wonderful","Worthy","Wise","Warm-hearted","Well-guided","Welcoming","Wondrous"],
+    X:["X-factor","Xenial","Xtraordinary","Xtatic","Xpansive","Xuberant"],
+    Y:["Youthful","Yes-minded","Yuletide-bright","Yielding-good","Year-round-lucky","Yare"],
+    Z:["Zestful","Zen","Zippy","Zingy","Zillion-blessed","Zealous"]
+  };
+
+  const input = document.getElementById('nameInput');
+  const btn = document.getElementById('goBtn');
+  const errorEl = document.getElementById('error');
+  const result = document.getElementById('result');
+  const badge = document.getElementById('nameBadge');
+  const list = document.getElementById('predictions');
+
+  input.addEventListener('input', () => {
+    const cleaned = input.value.replace(/[^a-zA-Z]/g, '');
+    if (cleaned !== input.value) {
+      input.value = cleaned;
+      showError("Only letters A–Z are permitted. Spaces and special characters are not allowed.");
+    } else {
+      hideError();
+    }
+  });
+
+  btn.addEventListener('click', generate);
+
+  function showError(msg) {
+    errorEl.textContent = msg;
+    errorEl.style.display = 'block';
+    result.style.display = 'none';
+  }
+  function hideError() {
+    errorEl.style.display = 'none';
+  }
+
+  function pickUniqueWordsForLetter(letter) {
+    const pool = [...(WORDS[letter] || [])].sort(() => Math.random() - 0.5);
+    return (idx) => pool[idx % pool.length] || letter;
+  }
+
+  function generate() {
+    const raw = input.value.trim();
+    if (!raw) {
+      showError("Please enter your name (letters only).");
+      return;
+    }
+    if (!/^[A-Za-z]+$/.test(raw)) {
+      showError("Only letters A–Z are permitted.");
+      return;
+    }
+
+    hideError();
+    const name = raw;
+    badge.textContent = `✨ ${name} ✨`;
+    list.innerHTML = '';
+
+    const counters = {};
+    for (const ch of name.toUpperCase()) counters[ch] = 0;
+    const pickers = {};
+    for (const L of Object.keys(counters)) pickers[L] = pickUniqueWordsForLetter(L);
+
+    for (const ch of name.toUpperCase()) {
+      const idx = counters[ch]++;
+      const word = pickers[ch](idx);
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="diya">🪔</span><strong>${word.charAt(0)}</strong>${word.slice(1)}`;
+      list.appendChild(li);
+    }
+
+    result.style.display = 'block';
+  }
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') generate();
+  });
+})();
+</script>
+</body>
+</html>
